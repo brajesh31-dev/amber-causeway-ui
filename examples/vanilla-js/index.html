@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light Budget host example · Amber Causeway</title>
+<style>
+  body { background:#17141b; color:#fff2d4; font:16px/1.55 system-ui,sans-serif; margin:2rem auto; max-width:44rem; padding:0 1rem; }
+  a { color:#ffe09b; }
+  output { display:block; margin-block:1rem; padding:.75rem; border:1px solid #b6956f; border-radius:.5rem; }
+</style>
+<main>
+  <p><a href="../../">Amber Causeway gallery</a></p>
+  <h1>Light Budget in a host page</h1>
+  <p>Adjust the four fixture inputs. The separate host readout only follows accepted user edits. Nothing is submitted to a service.</p>
+  <amber-light-budget></amber-light-budget>
+  <form id="fixture-plan">
+    <input name="headroom" type="hidden">
+    <p><output for="fixture-plan" id="host-budget">Loading accepted budget…</output></p>
+  </form>
+</main>
+<script type="module">
+  import '../../light-budget/light-budget.js';
+  const budget = document.querySelector('amber-light-budget');
+  const form = document.querySelector('#fixture-plan');
+  const result = document.querySelector('#host-budget');
+  const update = (value) => {
+    form.elements.headroom.value = String(value.headroom);
+    result.textContent = 'Host state: ' + value.text;
+  };
+  budget.value = [100, 5, 10, 50];
+  update(budget.value);
+  budget.addEventListener('amber-change', ({ detail }) => update(detail));
+</script>
+</html>
