@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "docs/INTERACTION.md",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "route-plates/route-plates.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RoutePlates",
+          "description": "Ordered checkpoint route with required fixed endpoints.",
+          "customElement": true,
+          "tagName": "amber-route-plates",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "Public getter returns the accepted snapshot; assign Array<{id: string, required: boolean}>. Programmatic writes are silent."
+            }
+          ],
+          "events": [
+            {
+              "name": "amber-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "A bubbling, composed event with a fresh accepted value on user edit. See the interaction contracts for detail."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "amber-route-plates",
+          "declaration": {
+            "name": "RoutePlates",
+            "module": "route-plates/route-plates.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "pulse-window/pulse-window.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "Instrument",
+          "description": "Native cycle and on-interval calculator with an explicit duty threshold.",
+          "customElement": true,
+          "tagName": "amber-pulse-window",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "Public getter returns the accepted snapshot; assign number[]. Programmatic writes are silent."
+            }
+          ],
+          "events": [
+            {
+              "name": "amber-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "A bubbling, composed event with a fresh accepted value on user edit. See the interaction contracts for detail."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "amber-pulse-window",
+          "declaration": {
+            "name": "Instrument",
+            "module": "pulse-window/pulse-window.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "light-budget/light-budget.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "Instrument",
+          "description": "Native fixture, wattage and reserve calculator.",
+          "customElement": true,
+          "tagName": "amber-light-budget",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "Public getter returns the accepted snapshot; assign number[]. Programmatic writes are silent."
+            }
+          ],
+          "events": [
+            {
+              "name": "amber-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "A bubbling, composed event with a fresh accepted value on user edit. See the interaction contracts for detail."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "amber-light-budget",
+          "declaration": {
+            "name": "Instrument",
+            "module": "light-budget/light-budget.js"
+          }
+        }
+      ]
+    }
+  ]
+}
