@@ -1,0 +1,44 @@
+{
+  "name": "@brajesh31-dev/amber-causeway-ui",
+  "version": "1.0.0",
+  "description": "Three original bridge-light design instruments",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/amber-causeway-ui.git"
+  },
+  "homepage": "https://brajesh31-dev.github.io/amber-causeway-ui/",
+  "exports": {
+    ".": "./amber-causeway-ui.js",
+    "./route-plates": "./route-plates/route-plates.js",
+    "./pulse-window": "./pulse-window/pulse-window.js",
+    "./light-budget": "./light-budget/light-budget.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  },
+  "scripts": {
+    "test": "node --test tests/contracts.test.mjs",
+    "build": "node tools/build.mjs",
+    "test:packages": "node tools/verify-packages.mjs",
+    "test:browser": "node tools/browser-test.mjs"
+  },
+  "files": [
+    "amber-causeway-ui.js",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "route-plates/route-plates.js",
+    "pulse-window/pulse-window.js",
+    "light-budget/light-budget.js"
+  ]
+}
