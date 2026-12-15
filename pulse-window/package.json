@@ -1,5 +1,5 @@
 {
-  "name": "@brajesh31-dev/amber-pulse-window",
+  "name": "@brajesh31-dev/amber-causeway-ui-pulse-window",
   "version": "1.0.0",
   "description": "Compare a full signal cycle with its on interval and requested maximum duty percentage.",
   "type": "module",
@@ -18,7 +18,7 @@
   },
   "sideEffects": true,
   "publishConfig": {
-    "access": "public"
+    "registry": "https://npm.pkg.github.com"
   },
   "files": [
     "pulse-window.js",
