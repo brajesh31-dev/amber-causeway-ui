@@ -1,5 +1,5 @@
 {
-  "name": "@brajesh31-dev/amber-light-budget",
+  "name": "@brajesh31-dev/amber-causeway-ui-light-budget",
   "version": "1.0.0",
   "description": "Compare connected fixtures with a supply allowance and minimum reserve.",
   "type": "module",
@@ -18,7 +18,7 @@
   },
   "sideEffects": true,
   "publishConfig": {
-    "access": "public"
+    "registry": "https://npm.pkg.github.com"
   },
   "files": [
     "light-budget.js",
