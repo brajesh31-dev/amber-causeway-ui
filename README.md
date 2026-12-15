@@ -20,6 +20,7 @@ A midnight bridge-light design booth: amber plates over rain-dark water. The hig
 - [Run it](#run-it)
 - [Install](#install)
 - [Project guides](#project-guides)
+- [Community and ownership](#community-and-ownership)
 
 ## Try the three instruments
 
@@ -47,6 +48,19 @@ Configure the `@brajesh31-dev` scope for `https://npm.pkg.github.com` and authen
 
 ## Project guides
 
-[Architecture](docs/ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Release procedure](RELEASE.md) · [API and behavior](docs/INTERACTION.md) · [Accessibility](ACCESSIBILITY.md) · [Verification](docs/VERIFICATION.md) · [Security](SECURITY.md) · [Notices](NOTICE)
+| I want to… | Start here |
+| --- | --- |
+| Try one instrument and install the right package | [Install](INSTALL.md) · [Quickstart](QUICKSTART.md) |
+| Follow real accepted state in another application | [Working example](examples/README.md) · [Interaction contracts](docs/INTERACTION.md) |
+| Understand the bridge artwork and its motion | [Design and material](docs/DESIGN_SYSTEM.md) · [Architecture](docs/ARCHITECTURE.md) |
+| Verify native input and reduced motion | [Accessibility](ACCESSIBILITY.md) · [Compatibility](COMPATIBILITY.md) |
+| Deploy or verify a version | [Deployment](docs/DEPLOYMENT.md) · [Release procedure](RELEASE.md) · [Project checklist](docs/PROJECT-CHECKLIST.md) |
+| Report a problem | [Support](SUPPORT.md) · [Private security reports](SECURITY.md) |
+
+For tested limits and evidence, read the [verification guide](docs/VERIFICATION.md), [performance notes](docs/PERFORMANCE.md), [privacy guide](PRIVACY.md), and [limitations](DISCLAIMER.md).
+
+## Community and ownership
+
+Read the [contributor handbook](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md) before opening a PR. See [project decisions](GOVERNANCE.md), [maintenance roles](MAINTAINERS.md), [the roadmap](ROADMAP.md), and [contributor credit](CONTRIBUTORS.md) for how improvements are reviewed. [Authors](AUTHORS.md), [citation metadata](CITATION.cff) and [required notices](NOTICE) remain part of the project record.
 
 Original code and vector artwork © 2026 Brajesh Kumar, MIT.
