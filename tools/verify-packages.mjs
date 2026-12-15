@@ -20,7 +20,12 @@ try{
     const work=join(temp,dir==='.'?'umbrella':dir);mkdirSync(work);
     writeFileSync(join(work,'package.json'),'{"private":true,"type":"module"}\n');
     call('npm',['install','--offline','--ignore-scripts','--no-audit','--no-fund',join(temp,pack.filename)],work);
-    const seen=JSON.parse(call(process.execPath,['--input-type=module','-e',`globalThis.HTMLElement=class {};const tags=new Map();globalThis.customElements={get:t=>tags.get(t),define:(t,c)=>tags.set(t,c)};await import(${JSON.stringify(pack.name)});console.log(JSON.stringify([...tags.keys()].sort()));`],work));
+    // Pass package identity as data; executable probe text is constant.
+    const probe = 'globalThis.HTMLElement=class {};const tags=new Map();globalThis.customElements={get:t=>tags.get(t),define:(t,c)=>tags.set(t,c)};await import(process.argv[2]);console.log(JSON.stringify([...tags.keys()].sort()));';
+    const name = pack.name;
+    assert.match(name,/^@brajesh31-dev\/amber-causeway-ui(?:-[a-z-]+)?$/);
+    writeFileSync(join(work,'probe.mjs'),probe);
+    const seen=JSON.parse(call(process.execPath,['probe.mjs',name],work));
     assert.deepEqual(seen,(dir==='.'?slugs:[dir]).map(s=>'amber-'+s).sort());
     console.log(pack.id+' installed offline with exactly its intended tags');
   }
