@@ -78,13 +78,12 @@ try{
   }
   assert.equal((await page.goto(origin+'/examples/vanilla-js/')).status(),200);
   const example=page.locator('amber-light-budget');
-  const host=page.locator('#host-budget');
-  await host.getByText('reserve covered, 0 W spare',{exact:false}).waitFor();
+  await page.waitForFunction(()=>document.querySelector('#host-budget').textContent.includes('reserve covered, 0 W spare'));
   assert.deepEqual(await page.evaluate(ts=>ts.filter(t=>customElements.get(t)),tags),['amber-light-budget']);
   const headroom=()=>page.locator('#fixture-plan').evaluate(form=>new FormData(form).get('headroom'));
   assert.equal(await headroom(),'0');
   await example.getByLabel('Reserve (W)').fill('51');
-  await host.getByText('short by 1 W',{exact:false}).waitFor();
+  await page.waitForFunction(()=>document.querySelector('#host-budget').textContent.includes('short by 1 W'));
   assert.equal(await headroom(),'-1');
   await example.getByLabel('Reserve (W)').fill('');
   await example.getByText('Enter whole numbers',{exact:false}).waitFor();
