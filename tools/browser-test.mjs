@@ -76,6 +76,19 @@ try{
     await el.getByLabel('Supply (W)').fill('180');assert(await el.getByText('30 W spare',{exact:false}).isVisible());
    }
   }
+  assert.equal((await page.goto(origin+'/examples/vanilla-js/')).status(),200);
+  const example=page.locator('amber-light-budget');
+  const host=page.locator('#host-budget');
+  await host.getByText('reserve covered, 0 W spare',{exact:false}).waitFor();
+  assert.deepEqual(await page.evaluate(ts=>ts.filter(t=>customElements.get(t)),tags),['amber-light-budget']);
+  const headroom=()=>page.locator('#fixture-plan').evaluate(form=>new FormData(form).get('headroom'));
+  assert.equal(await headroom(),'0');
+  await example.getByLabel('Reserve (W)').fill('51');
+  await host.getByText('short by 1 W',{exact:false}).waitFor();
+  assert.equal(await headroom(),'-1');
+  await example.getByLabel('Reserve (W)').fill('');
+  await example.getByText('Enter whole numbers',{exact:false}).waitFor();
+  assert.equal(await headroom(),'-1');
   assert.deepEqual(faults,[]);await page.close();console.log(mobile?'390px touch + reduced motion: PASS':'1024px keyboard + staged travel: PASS');
  }
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
