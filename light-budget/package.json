@@ -1,0 +1,28 @@
+{
+  "name": "@brajesh31-dev/amber-light-budget",
+  "version": "1.0.0",
+  "description": "Compare connected fixtures with a supply allowance and minimum reserve.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/amber-causeway-ui.git",
+    "directory": "light-budget"
+  },
+  "exports": {
+    ".": "./light-budget.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "light-budget.js",
+    "README.md",
+    "LICENSE"
+  ]
+}
