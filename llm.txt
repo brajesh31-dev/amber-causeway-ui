@@ -1,3 +1,15 @@
 # Amber Causeway UI
 
-See llms.txt for the documentation map.
+> Three native Web Components for a fictional bridge-light workshop. The instruments edit an ordered route, compare pulse timing, and calculate available fixture reserve. They do not control anything outside the browser.
+
+- [Project overview](README.md)
+- [Installation](INSTALL.md)
+- [Quickstart](QUICKSTART.md)
+- [Interaction contracts](docs/INTERACTION.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Design system](docs/DESIGN_SYSTEM.md)
+- [Accessibility](ACCESSIBILITY.md)
+- [Compatibility](COMPATIBILITY.md)
+- [Verification](docs/VERIFICATION.md)
+- [Release guide](RELEASE.md)
+- [Live integration example](examples/vanilla-js/)
