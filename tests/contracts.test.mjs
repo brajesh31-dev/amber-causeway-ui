@@ -20,3 +20,17 @@ test('budget retains negative remaining, zero supply, and reserve boundary',()=>
  assert.equal(budget([0,0,10,5]).ratio,0);
  assert.throws(()=>budget([100,5.5,10,25]),RangeError);
 });
+
+test('the public metadata maps exactly three standalone element definitions', async () => {
+ const {readFile,access}=await import('node:fs/promises');
+ const man=JSON.parse(await readFile(new URL('../custom-elements.json', import.meta.url),'utf8'));
+ assert.equal(man.modules.length,3);
+ assert.deepEqual(man.modules.map(m=>m.declarations[0].tagName),['amber-route-plates','amber-pulse-window','amber-light-budget']);
+ for(const module of man.modules){
+  await access(new URL('../'+module.path,import.meta.url));
+  const source=await readFile(new URL('../'+module.path,import.meta.url),'utf8');
+  assert(source.includes(module.declarations[0].tagName));
+  assert(source.includes('amber-change'));
+  assert.equal(module.exports[0].declaration.module,module.path);
+ }
+});
